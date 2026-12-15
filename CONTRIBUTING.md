@@ -8,7 +8,7 @@ Thank you for your interest in contributing to Lona Agent Skills! This guide wil
 
 - Use [GitHub Issues](https://github.com/lonatrader/lona-agent-skills/issues) to report bugs or suggest improvements.
 - Include a clear description of the problem or suggestion.
-- For skill-related issues, mention which skill is affected (trading-strategy, market-data, or backtest-analysis).
+- For skill-related issues, mention which skill is affected (lona-trading-strategy, lona-market-data, or lona-backtest-analysis).
 
 ### Submitting Pull Requests
 
@@ -22,7 +22,7 @@ Thank you for your interest in contributing to Lona Agent Skills! This guide wil
 
 To add a new skill to this repository:
 
-1. Create a new directory inside `skills/` with a descriptive name (e.g., `skills/portfolio-optimization/`).
+1. Create a new directory inside `skills/` named exactly like the skill's `name:` (e.g., `skills/lona-portfolio-optimization/`). Hermes rejects a skill whose name differs from its directory.
 2. Add a `SKILL.md` file inside the directory with the following structure:
    ```markdown
    ---

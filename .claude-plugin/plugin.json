@@ -1,6 +1,6 @@
 {
   "name": "lona",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Create, backtest, optimize, and analyze Python Backtrader trading strategies with LONA. Connect your LONA account through OAuth.",
   "author": {
     "name": "Mindsight Ventures",
