@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-12-15
+
+### Added
+
+- Root Agent Plugins v1 `plugin.json` so Hermes Agent can load the package. The `lona` server is marked `untrusted`, so Hermes asks for approval before calls that spend credits or change strategies.
+
+### Changed
+
+- `mcp.json` declares the Agent Plugins v1 MCP schema and `"type": "streamable-http"`.
+- Skill directories renamed to match their names: `skills/lona-trading-strategy/`, `skills/lona-market-data/`, `skills/lona-backtest-analysis/`.
+
 ## [2.2.1] - 2026-11-02
 
 ### Fixed

@@ -63,6 +63,22 @@ claude mcp add --transport http lona https://mcp.lona.agency/mcp
 
 Choose one connection method to avoid registering duplicate servers. This repository's Claude Code plugin is separate from the [LONA connector in Claude's directory](https://claude.ai/directory/lona-v2).
 
+## Hermes Agent
+
+Hermes loads `plugin.json`, `mcp.json` and `skills/` from this package. It does not load `commands/`, `agents/` or `rules/`.
+
+```bash
+hermes plugins install lona
+```
+
+LONA's MCP server requires OAuth sign-in. Hermes registers a package's server without OAuth, so also add the server with OAuth to start the browser sign-in:
+
+```bash
+hermes mcp add lona --url https://mcp.lona.agency/mcp --auth oauth
+```
+
+Set `trust: untrusted` on that entry in `config.yaml` so Hermes asks before calls that spend credits or change strategies. If sign-in does not open, run `hermes mcp login lona`.
+
 ## Other MCP clients
 
 Where the host supports remote HTTP MCP with OAuth, enter `https://mcp.lona.agency/mcp` as a custom connector. Tool availability and interactive views depend on the host. A custom connection does not mean LONA is listed in that host's public directory.
@@ -71,9 +87,9 @@ Where the host supports remote HTTP MCP with OAuth, enter `https://mcp.lona.agen
 
 | Component | Purpose |
 | --- | --- |
-| `skills/trading-strategy/` | Inspect, author, validate, and version Backtrader strategies |
-| `skills/market-data/` | Find symbols and inspect cached frequencies and date coverage |
-| `skills/backtest-analysis/` | Backtests, reports, optimization, and Walk-Forward Analysis |
+| `skills/lona-trading-strategy/` | Inspect, author, validate, and version Backtrader strategies |
+| `skills/lona-market-data/` | Find symbols and inspect cached frequencies and date coverage |
+| `skills/lona-backtest-analysis/` | Backtests, reports, optimization, and Walk-Forward Analysis |
 | `commands/lona-strategies.md` | List or manage saved strategies |
 | `commands/lona-data.md` | Find market data |
 | `commands/lona-backtest.md` | Prepare and run an authorized backtest |
@@ -97,6 +113,12 @@ Validate the Claude plugin manifest from the repository root:
 
 ```bash
 claude plugin validate .
+```
+
+Validate the Hermes package:
+
+```bash
+hermes plugins validate .
 ```
 
 For Cursor, copy the package into an unused folder at `~/.cursor/plugins/local/lona`, restart Cursor or run **Developer: Reload Window**, and check its components in **Customize**. Copy the hidden manifest directories as well. Local imports must be allowed; an installed marketplace plugin with the same name takes precedence. See [Cursor's local testing instructions](https://cursor.com/docs/plugins#test-plugins-locally).
